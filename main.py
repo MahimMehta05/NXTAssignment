@@ -50,6 +50,40 @@ def add_student():
     students[student_id] = name
     print("Student added.")
 
+# -View Status
+def view_status():
+    assignment_id = input("Assignment ID: ").strip()
+    if assignment_id not in assignments:
+        print("Assignment ID not found.")
+        return
+
+    assignment = assignments[assignment_id]
+    deadline = assignment["deadline"]
+    expires_at = assignment["expires_at"]
+    max_marks = assignment["max_marks"]
+    now = datetime.now().replace(second=0, microsecond=0)
+    print(f"\n{assignment_id} - {assignment['title']}")
+    print(f"Deadline: {deadline.strftime(DATE_FORMAT)}")
+    print(f"Expires: {expires_at.strftime(DATE_FORMAT)}")
+    print(f"Maximum marks: {max_marks}")
+    for student_id, name in students.items():
+        key = (assignment_id, student_id)
+        history = sorted(submissions.get(key, []), reverse=True)
+        latest = history[0] if history else None
+        status = get_status(latest, deadline)
+        if latest is None and now > expires_at:
+            status = "Expired"
+        print(f"{student_id} - {name}: {status}")
+        if latest is not None:
+            print(f"  Latest submission: {latest.strftime(DATE_FORMAT)}")
+            if key in grades:
+                print(f"  Marks obtained: {grades[key]} / {max_marks}")
+            else:
+                print("  Marks: Ungraded")
+        if len(history) > 1:
+            print("  Previous submissions:")
+            for submitted_at in history[1:]:
+                print(f"    {submitted_at.strftime(DATE_FORMAT)}")
 
 # Menu and program flow
 def main():
