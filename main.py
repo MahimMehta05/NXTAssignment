@@ -132,6 +132,11 @@ def record_submission():
         print("Assignment ID not found.")
         return
 
+    key = (assignment_id, student_id)
+    if key in submissions:
+        print("Student has already submitted this assignment.")
+        return
+
     try:
         submitted_at = datetime.strptime(
             input(f"Submission date and time ({DATE_PROMPT}): "), DATE_FORMAT
@@ -143,7 +148,7 @@ def record_submission():
         print("Submission is after the assignment expiry.")
         return
 
-    submissions.setdefault((assignment_id, student_id), []).append(submitted_at)
+    submissions[key] = [submitted_at]
     print("Submission recorded.")
 
 def grade_submission():
