@@ -85,6 +85,42 @@ def view_status():
             for submitted_at in history[1:]:
                 print(f"    {submitted_at.strftime(DATE_FORMAT)}")
 
+# Assignment creation
+def post_assignment():
+    assignment_id = input("Assignment ID: ").strip()
+    if assignment_id in assignments:
+        print("Assignment ID already exists.")
+        return
+
+    title = input("Title: ").strip()
+    try:
+        deadline = datetime.strptime(input(f"Deadline ({DATE_PROMPT}): "), DATE_FORMAT)
+        expires_at = datetime.strptime(input(f"Expiry ({DATE_PROMPT}): "), DATE_FORMAT)
+    except ValueError:
+        print(f"Enter a valid date and time in {DATE_PROMPT} format.")
+        return
+    if expires_at < deadline:
+        print("Expiry must be at or after the deadline.")
+        return
+
+    try:
+        max_marks = Decimal(input("Maximum marks: ").strip())
+    except InvalidOperation:
+        print("Enter a number for maximum marks.")
+        return
+    if not max_marks.is_finite() or max_marks <= 0:
+        print("Maximum marks must be a positive, finite number.")
+        return
+
+    assignments[assignment_id] = {
+        "title": title,
+        "deadline": deadline,
+        "expires_at": expires_at,
+        "max_marks": max_marks,
+    }
+    print("Assignment posted.")
+
+
 # Menu and program flow
 def main():
     print("Assignment Submission Tracker")
