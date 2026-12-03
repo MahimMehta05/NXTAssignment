@@ -146,6 +146,44 @@ def record_submission():
     submissions.setdefault((assignment_id, student_id), []).append(submitted_at)
     print("Submission recorded.")
 
+def grade_submission():
+    assignment_id = input("Assignment ID: ").strip()
+    if assignment_id not in assignments:
+        print("Assignment ID not found.")
+        return
+
+    student_id = input("Student ID: ").strip()
+    if student_id not in students:
+        print("Student ID not found.")
+        return
+
+    key = (assignment_id, student_id)
+    if key not in submissions:
+        print("No submission to grade.")
+        return
+
+    max_marks = assignments[assignment_id]["max_marks"]
+    try:
+        marks = Decimal(input(f"Marks obtained (out of {max_marks}): ").strip())
+    except InvalidOperation:
+        print("Enter a number for marks obtained.")
+        return
+    if not marks.is_finite() or not 0 <= marks <= max_marks:
+        print(f"Marks obtained must be between 0 and {max_marks}.")
+        return
+
+    grades[key] = marks
+    print("Grade saved.")
+
+
+# Status calculation
+def get_status(submitted_at, deadline):
+    if submitted_at is None:
+        return "Pending"
+    if submitted_at <= deadline:
+        return "On Time"
+    return "Late"
+
 # Menu and program flow
 def main():
     print("Assignment Submission Tracker")
