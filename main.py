@@ -120,6 +120,31 @@ def post_assignment():
     }
     print("Assignment posted.")
 
+# Submission recording
+def record_submission():
+    student_id = input("Student ID: ").strip()
+    if student_id not in students:
+        print("Student ID not found.")
+        return
+
+    assignment_id = input("Assignment ID: ").strip()
+    if assignment_id not in assignments:
+        print("Assignment ID not found.")
+        return
+
+    try:
+        submitted_at = datetime.strptime(
+            input(f"Submission date and time ({DATE_PROMPT}): "), DATE_FORMAT
+        )
+    except ValueError:
+        print(f"Enter a valid date and time in {DATE_PROMPT} format.")
+        return
+    if submitted_at > assignments[assignment_id]["expires_at"]:
+        print("Submission is after the assignment expiry.")
+        return
+
+    submissions.setdefault((assignment_id, student_id), []).append(submitted_at)
+    print("Submission recorded.")
 
 # Menu and program flow
 def main():
