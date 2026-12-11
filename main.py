@@ -25,7 +25,7 @@ class TrackerMenu:
 
         name = input("Student name: ").strip()
         print(self.__tracker.add_student(student_id, name))
-# Member 2 (Kritharth): Post assignment menu flow
+    # Member 2 (Kritharth): Post assignment menu flow
     def post_assignment(self):
         assignment_id = input("Assignment ID: ").strip()
         error = self.__tracker.new_assignment_error(assignment_id)
@@ -57,7 +57,7 @@ class TrackerMenu:
 
         assignment = Assignment(title, deadline, expires_at, max_marks)
         print(self.__tracker.post_assignment(assignment_id, assignment))
-# Member 3 (Mahim Mehta): Record submission menu flow
+    # Member 3 (Mahim Mehta): Record submission menu flow
     def record_submission(self):
         student_id = input("Student ID: ").strip()
         if not self.__tracker.has_student(student_id):
@@ -80,7 +80,7 @@ class TrackerMenu:
 
         print(self.__tracker.record_submission(student_id, assignment_id, submitted_at))   
 
- # Member 4 (Jayesh Choudhary): View status report menu flow
+    # Member 4 (Jayesh Choudhary): View status report menu flow
     def view_status(self):
         assignment_id = input("Assignment ID: ").strip()
         assignment = self.__tracker.get_assignment(assignment_id)
@@ -106,8 +106,61 @@ class TrackerMenu:
                 for submitted_at in row.history[1:]:
                     print(f"    {submitted_at.strftime(DATE_FORMAT)}")
 
+    # Member 5 (Mandeep Singh): Grade submission menu flow
+    def grade_submission(self):
+        assignment_id = input("Assignment ID: ").strip()
+        assignment = self.__tracker.get_assignment(assignment_id)
+        if assignment is None:
+            print("Assignment ID not found.")
+            return
 
-                   
+        student_id = input("Student ID: ").strip()
+        error = self.__tracker.grading_error(assignment_id, student_id)
+        if error:
+            print(error)
+            return
+
+        try:
+            marks = Decimal(
+                input(f"Marks obtained (out of {assignment.max_marks}): ").strip()
+            )
+        except InvalidOperation:
+            print("Enter a number for marks obtained.")
+            return
+
+        print(self.__tracker.grade_submission(assignment_id, student_id, marks))
+
+    def run(self):
+        print("Assignment Submission Tracker")
+        while True:
+            print(
+                "\n1. Post Assignment\n2. Record Submission\n3. View Submission Status"
+                "\n4. Exit\n5. Add Student\n6. Grade Submission"
+            )
+            choice = input("Choose an option: ").strip()
+            if choice == "1":
+                self.post_assignment()
+            elif choice == "2":
+                self.record_submission()
+            elif choice == "3":
+                self.view_status()
+            elif choice == "4":
+                break
+            elif choice == "5":
+                self.add_student()
+            elif choice == "6":
+                self.grade_submission()
+            else:
+                print("Enter a number from 1 to 6.")
+
+
+def main():
+    TrackerMenu(AssignmentTracker()).run()
+
+
+if __name__ == "__main__":
+    main()
+
 # -View Status
 def view_status():
     assignment_id = input("Assignment ID: ").strip()
@@ -180,6 +233,7 @@ def post_assignment():
 
 # Submission recording
 def record_submission():
+    
     student_id = input("Student ID: ").strip()
     if student_id not in students:
         print("Student ID not found.")
@@ -260,7 +314,7 @@ def main():
             post_assignment()
         elif choice == "2":
             record_submission()
-        elif choice == "3":
+        elif choice == "3": 
             view_status()
         elif choice == "4":
             break
