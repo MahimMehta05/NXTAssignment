@@ -1,50 +1,22 @@
-<h1 align="center">Assignment Submission Tracker</h1>
+# Assignment Submission Tracker
 
-<p align="center">
-  A command-line program that tracks assignment submissions for a class.
-</p>
+Command-line Python app for **PES University · UQ26CA651A (Section C, Project 1)** to post assignments, record student submissions, grade them, and view status reports.
 
-<p align="center">
-  <img alt="Python 3" src="https://img.shields.io/badge/python-3-3776AB?logo=python&logoColor=white">
-  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-2ea44f">
-</p>
+- **Phase 1 & Phase 2 complete** (`tracker.py`, `main.py`, `test_tracker.py`, `test_menu.py`); Phase 3 (error handling) and Phase 4 (Flask UI) are not implemented.
+- Uses only the Python standard library (verified on Python 3.9.6).
 
-## Start
+## Run & Test
 
 ```bash
 python3 main.py
+python3 -m unittest discover -v   # 16 tests
 ```
 
-The program needs Python 3. It has no other requirements.
+## Features & Rules
 
-## Menu
+- **Menu**: `1` Post Assignment · `2` Record Submission · `3` View Submission Status · `4` Exit · `5` Add Student · `6` Grade Submission
+- **Statuses**: `On Time` (≤ deadline), `Late` (> deadline), `Pending` (not submitted, ≤ expiry), `Expired` (not submitted, > expiry)
+- **Dates**: `YYYY-MM-DD HH:MM` (expiry must be ≥ deadline; submissions after expiry are rejected)
+- **Marks**: Positive finite maximum; grades from `0` to `max_marks` inclusive
+- **Sample data**: Starts in memory with students `S01`–`S05` and assignment `A01` (*Python Basics*); restarts reset all data
 
-| Option | Action |
-| --- | --- |
-| 1. Post Assignment | Add an assignment with a deadline, an expiry time, and maximum marks. |
-| 2. Record Submission | Save the submission time of a student. |
-| 3. View Submission Status | Show the status of each student for one assignment. |
-| 4. Exit | Stop the program. |
-| 5. Add Student | Add a student ID and a name. |
-| 6. Grade Submission | Save the marks of a submitted assignment. |
-
-## Status
-
-| Status | Meaning |
-| --- | --- |
-| On Time | The student submitted at or before the deadline. |
-| Late | The student submitted after the deadline. |
-| Pending | The student did not submit yet. |
-| Expired | The student did not submit and the expiry time has passed. |
-
-## Rules
-
-- Enter dates as `YYYY-MM-DD HH:MM`.
-- Each student can submit each assignment one time.
-- The program rejects a submission that is after the expiry time.
-- Marks must be from 0 to the maximum marks.
-- The program keeps data in memory only. Data is lost when the program stops.
-
-## Sample data
-
-The program starts with students `S01` to `S05` and assignment `A01` (Python Basics).
