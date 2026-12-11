@@ -10,7 +10,6 @@ import main
 
 
 class MenuTests(unittest.TestCase):
-    # Member 1 (Afanul): Terminal harness, menu flow, restart, and add-student tests
     def run_terminal(self, *inputs):
         result = subprocess.run(
             [sys.executable, str(Path(__file__).with_name("main.py"))],
@@ -105,7 +104,6 @@ class MenuTests(unittest.TestCase):
             with self.subTest(inputs=inputs):
                 self.assertIn(message, self.run_menu(*inputs))
 
-    # Member 2 (Kritharth): Post assignment terminal validation tests
     def test_post_assignment_keeps_existing_validation(self):
         prefix = ("1", "A02", "Loops")
         deadline = "2026-12-10 17:00"
@@ -125,7 +123,6 @@ class MenuTests(unittest.TestCase):
             with self.subTest(inputs=inputs):
                 self.assertIn(message, self.run_menu(*inputs))
 
-    # Member 3 (Mahim Mehta): Record submission terminal validation tests
     def test_record_submission_keeps_existing_validation(self):
         cases = [
             (("2", "S99"), "Student ID not found."),
@@ -140,7 +137,6 @@ class MenuTests(unittest.TestCase):
             with self.subTest(inputs=inputs):
                 self.assertIn(message, self.run_menu(*inputs))
 
-    # Member 5 (Mandeep Singh): Grade submission terminal validation tests
     def test_grade_submission_keeps_existing_validation(self):
         cases = [
             (("6", "A99"), "Assignment ID not found."),
@@ -155,7 +151,6 @@ class MenuTests(unittest.TestCase):
             with self.subTest(inputs=inputs):
                 self.assertIn(message, self.run_menu(*inputs))
 
-    # Member 4 (Jayesh Choudhary): View status terminal validation test
     def test_view_status_with_unknown_assignment(self):
         self.assertIn("Assignment ID not found.", self.run_menu("3", "A99"))
 
