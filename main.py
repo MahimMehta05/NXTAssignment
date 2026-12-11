@@ -25,7 +25,39 @@ class TrackerMenu:
 
         name = input("Student name: ").strip()
         print(self.__tracker.add_student(student_id, name))
+# Member 2 (Kritharth): Post assignment menu flow
+    def post_assignment(self):
+        assignment_id = input("Assignment ID: ").strip()
+        error = self.__tracker.new_assignment_error(assignment_id)
+        if error:
+            print(error)
+            return
 
+        title = input("Title: ").strip()
+        try:
+            deadline = datetime.strptime(
+                input(f"Deadline ({DATE_PROMPT}): "), DATE_FORMAT
+            )
+            expires_at = datetime.strptime(
+                input(f"Expiry ({DATE_PROMPT}): "), DATE_FORMAT
+            )
+        except ValueError:
+            print(f"Enter a valid date and time in {DATE_PROMPT} format.")
+            return
+        error = Assignment.expiry_error(deadline, expires_at)
+        if error:
+            print(error)
+            return
+
+        try:
+            max_marks = Decimal(input("Maximum marks: ").strip())
+        except InvalidOperation:
+            print("Enter a number for maximum marks.")
+            return
+
+        assignment = Assignment(title, deadline, expires_at, max_marks)
+        print(self.__tracker.post_assignment(assignment_id, assignment))
+        
 # -View Status
 def view_status():
     assignment_id = input("Assignment ID: ").strip()
