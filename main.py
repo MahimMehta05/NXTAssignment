@@ -1,54 +1,30 @@
+"""Terminal interface for the assignment submission tracker."""
+
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
-import time
+
+from tracker import Assignment, AssignmentTracker
 
 
 DATE_FORMAT = "%Y-%m-%d %H:%M"
 DATE_PROMPT = "YYYY-MM-DD HH:MM"
 
-# Sample data and report display
-students = {
-    "S01": "Aarav",
-    "S02": "Diya",
-    "S03": "Ishaan",
-    "S04": "Meera",
-    "S05": "Riya",
-}
 
-assignments = {
-    "A01": {
-        "title": "Python Basics",
-        "deadline": datetime(2026, 12, 10, 17, 0),
-        "expires_at": datetime(2026, 12, 11, 17, 0),
-        "max_marks": Decimal("100"),
-    },
-}
+class TrackerMenu:
+    """Translate terminal input into tracker calls and display the results."""
 
-submissions = {
-    ("A01", "S01"): [datetime(2026, 12, 10, 16, 45)],
-    ("A01", "S02"): [datetime(2026, 12, 10, 17, 0)],
-    ("A01", "S03"): [datetime(2026, 12, 10, 17, 15)],
-}
+    def __init__(self, tracker: AssignmentTracker):
+        self.__tracker = tracker
 
-grades = {}
+    def add_student(self):
+        student_id = input("Student ID: ").strip()
+        error = self.__tracker.new_student_error(student_id)
+        if error:
+            print(error)
+            return
 
-
-def add_student():
-    student_id = input("Student ID: ").strip()
-    if not student_id:
-        print("Student ID is required.")
-        return
-    if student_id in students:
-        print("Student ID already exists.")
-        return
-
-    name = input("Student name: ").strip()
-    if not name:
-        print("Student name is required.")
-        return
-
-    students[student_id] = name
-    print("Student added.")
+        name = input("Student name: ").strip()
+        print(self.__tracker.add_student(student_id, name))
 
 # -View Status
 def view_status():
