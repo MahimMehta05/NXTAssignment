@@ -78,7 +78,36 @@ class TrackerMenu:
             print(f"Enter a valid date and time in {DATE_PROMPT} format.")
             return
 
-        print(self.__tracker.record_submission(student_id, assignment_id, submitted_at))      
+        print(self.__tracker.record_submission(student_id, assignment_id, submitted_at))   
+
+ # Member 4 (Jayesh Choudhary): View status report menu flow
+    def view_status(self):
+        assignment_id = input("Assignment ID: ").strip()
+        assignment = self.__tracker.get_assignment(assignment_id)
+        if assignment is None:
+            print("Assignment ID not found.")
+            return
+
+        now = datetime.now().replace(second=0, microsecond=0)
+        print(f"\n{assignment_id} - {assignment.title}")
+        print(f"Deadline: {assignment.deadline.strftime(DATE_FORMAT)}")
+        print(f"Expires: {assignment.expires_at.strftime(DATE_FORMAT)}")
+        print(f"Maximum marks: {assignment.max_marks}")
+        for row in self.__tracker.submission_statuses(assignment_id, now):
+            print(f"{row.student_id} - {row.name}: {row.status}")
+            if row.history:
+                print(f"  Latest submission: {row.history[0].strftime(DATE_FORMAT)}")
+                if row.marks is None:
+                    print("  Marks: Ungraded")
+                else:
+                    print(f"  Marks obtained: {row.marks} / {assignment.max_marks}")
+            if len(row.history) > 1:
+                print("  Previous submissions:")
+                for submitted_at in row.history[1:]:
+                    print(f"    {submitted_at.strftime(DATE_FORMAT)}")
+
+
+                   
 # -View Status
 def view_status():
     assignment_id = input("Assignment ID: ").strip()
