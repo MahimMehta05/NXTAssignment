@@ -57,7 +57,28 @@ class TrackerMenu:
 
         assignment = Assignment(title, deadline, expires_at, max_marks)
         print(self.__tracker.post_assignment(assignment_id, assignment))
-        
+# Member 3 (Mahim Mehta): Record submission menu flow
+    def record_submission(self):
+        student_id = input("Student ID: ").strip()
+        if not self.__tracker.has_student(student_id):
+            print("Student ID not found.")
+            return
+
+        assignment_id = input("Assignment ID: ").strip()
+        error = self.__tracker.submission_error(student_id, assignment_id)
+        if error:
+            print(error)
+            return
+
+        try:
+            submitted_at = datetime.strptime(
+                input(f"Submission date and time ({DATE_PROMPT}): "), DATE_FORMAT
+            )
+        except ValueError:
+            print(f"Enter a valid date and time in {DATE_PROMPT} format.")
+            return
+
+        print(self.__tracker.record_submission(student_id, assignment_id, submitted_at))      
 # -View Status
 def view_status():
     assignment_id = input("Assignment ID: ").strip()
